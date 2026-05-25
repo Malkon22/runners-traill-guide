@@ -1,0 +1,93 @@
+[{
+  "_id": {
+    "$oid": "69e61f38de57ce8fe0caedfc"
+  },
+  "nombre": "Juan Corredor",
+  "email": "juan@corredor.com",
+  "password": "$2a$10$or5qGGhrKRIx5J7pe7875OR7Hlo5TDR1A9vEH/CubiYlq9qdqLi7i",
+  "edad": 25,
+  "peso": 70,
+  "nivel": "intermedio",
+  "foto": "default-avatar.png",
+  "createdAt": {
+    "$date": "2026-04-20T12:42:32.286Z"
+  },
+  "updatedAt": {
+    "$date": "2026-04-20T12:42:32.286Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a01cba78cd21897391c3708"
+  },
+  "nombre": "miguel",
+  "email": "miguel@gmail.com",
+  "password": "$2a$10$7rW81YucXDUjyiJ2su.5DeEfn4oNT4eaL5QpmIZXqsAxIVoakUy36",
+  "nivel": "principiante",
+  "foto": "default-avatar.png",
+  "createdAt": {
+    "$date": "2026-05-11T12:29:27.398Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-11T12:29:27.398Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a01ce60502021f4df73e4d5"
+  },
+  "nombre": "Admin Trail Guide",
+  "email": "admin@trailguide.com",
+  "password": "123456",
+  "edad": 30,
+  "peso": 70,
+  "nivel": "avanzado",
+  "foto": "default-avatar.png",
+  "createdAt": {
+    "$date": "2026-05-11T12:41:04.247Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-11T12:41:04.247Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a13ca9a0bffb41c61c6dc09"
+  },
+  "nombre": "carlos",
+  "email": "carlos@gmail.com",
+  "password": "$2a$10$u6eHXIfxf/Rh6C1tJWweXer6xU/If62WxzIbMwWP6QGFrZ/EFA.A.",
+  "nivel": "principiante",
+  "foto": "1779683996494-151400448.jpg",
+  "role": "admin",
+  "createdAt": {
+    "$date": "2026-05-25T04:05:46.062Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-25T04:39:56.498Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a143faf7e22c3ca9b12f41f"
+  },
+  "nombre": "luis",
+  "email": "luis@gmail.com",
+  "password": "$2a$10$yP6J8Vr4GKi3vARD4QuP6.ieyBPCXWQO/9nMuQfO3Y4PQ63htAO82",
+  "edad": 22,
+  "peso": 78,
+  "nivel": "intermedio",
+  "foto": "1779711956415-340139326.png",
+  "role": "user",
+  "createdAt": {
+    "$date": "2026-05-25T12:25:19.309Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-25T12:25:56.421Z"
+  },
+  "__v": 0
+}]

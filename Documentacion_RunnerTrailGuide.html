@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<title>Runners Trail Guide — Documentación Técnica</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --verde:#1db954; --verde-dark:#158a3e; --amarillo:#e8ff4d;
+    --negro:#0f0f0f; --gris-oscuro:#1a1a1a; --gris-med:#2a2a2a;
+    --gris-text:#6b7280; --azul:#3b82f6; --rojo:#ef4444;
+    --naranja:#f59e0b; --blanco:#ffffff;
+  }
+  body{font-family:'Inter',sans-serif;font-size:10pt;color:#1e293b;background:#fff;line-height:1.6;}
+  @media print{
+    body{font-size:9pt;}
+    .page-break{page-break-before:always;}
+    .no-break{page-break-inside:avoid;}
+  }
+
+  /* ── PORTADA ── */
+  .cover{background:var(--negro);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem 4rem;page-break-after:always;}
+  .cover-top-bar{background:var(--verde);width:100%;padding:1.5rem 3rem;text-align:center;margin-bottom:3rem;border-radius:6px;}
+  .cover-top-bar h1{font-size:2rem;font-weight:800;color:#fff;letter-spacing:-0.5px;}
+  .cover-subtitle{color:var(--verde);font-size:1rem;font-weight:500;text-align:center;margin-bottom:0.5rem;}
+  .cover-desc{color:#9ca3af;font-size:0.9rem;text-align:center;margin-bottom:3rem;}
+  .cover-card{background:#1a1a1a;border:1.5px solid var(--verde);border-radius:10px;padding:2rem 3rem;width:100%;max-width:600px;}
+  .cover-card table{width:100%;border-collapse:collapse;}
+  .cover-card td{padding:0.6rem 0.5rem;border-bottom:1px solid #2a2a2a;}
+  .cover-card td:first-child{color:var(--verde);font-weight:700;font-size:0.85rem;width:40%;white-space:nowrap;}
+  .cover-card td:last-child{color:#fff;font-size:0.9rem;}
+  .cover-card tr:last-child td{border-bottom:none;}
+  .tech-badges{display:flex;gap:0.5rem;flex-wrap:wrap;justify-content:center;margin-top:3rem;}
+  .tech-badge{background:var(--amarillo);color:var(--negro);font-weight:700;font-size:0.78rem;padding:0.35rem 1rem;border-radius:4px;}
+  .accent-line{width:100%;height:3px;background:linear-gradient(90deg,var(--verde),var(--amarillo));margin:1.5rem 0;border-radius:2px;}
+
+  /* ── LAYOUT GENERAL ── */
+  .container{max-width:900px;margin:0 auto;padding:2.5rem 3rem;}
+
+  /* ── HEADER DE PAGINA ── */
+  .page-header{background:var(--negro);padding:0.6rem 1.5rem;display:flex;justify-content:space-between;align-items:center;margin-bottom:0;}
+  .page-header .brand{color:var(--verde);font-weight:700;font-size:0.82rem;}
+  .page-header .tag{color:#9ca3af;font-size:0.78rem;}
+
+  /* ── SECCIONES ── */
+  .section{margin-bottom:2.5rem;}
+  h1.section-title{font-size:1.5rem;font-weight:800;color:var(--verde-dark);border-bottom:3px solid var(--verde);padding-bottom:0.5rem;margin-bottom:1.2rem;margin-top:2rem;}
+  h2.subsection-title{font-size:1.05rem;font-weight:700;color:#1e293b;margin:1.4rem 0 0.6rem;padding-left:0.8rem;border-left:4px solid var(--verde);}
+  h3.sub-sub-title{font-size:0.95rem;font-weight:600;color:#334155;margin:1rem 0 0.4rem;}
+  p{margin-bottom:0.7rem;text-align:justify;color:#374151;font-size:0.92rem;}
+  ul.doc-list{padding-left:1.5rem;margin-bottom:0.8rem;}
+  ul.doc-list li{margin-bottom:0.3rem;font-size:0.9rem;color:#374151;}
+
+  /* ── CÓDIGO ── */
+  pre,code{font-family:'Fira Code','Courier New',monospace;}
+  .code-block{background:#f1f5f9;border:1px solid #e2e8f0;border-left:4px solid var(--verde);border-radius:6px;padding:1rem 1.2rem;font-size:0.8rem;line-height:1.6;color:#1e293b;white-space:pre-wrap;margin:0.6rem 0 1rem;overflow-x:auto;}
+
+  /* ── TABLAS ── */
+  table.doc-table{width:100%;border-collapse:collapse;margin:0.6rem 0 1.2rem;font-size:0.82rem;}
+  table.doc-table thead tr{background:var(--negro);color:#fff;}
+  table.doc-table thead th{padding:0.6rem 0.75rem;text-align:left;font-weight:600;font-size:0.8rem;}
+  table.doc-table tbody tr:nth-child(odd){background:#f8fafc;}
+  table.doc-table tbody tr:nth-child(even){background:#fff;}
+  table.doc-table td{padding:0.55rem 0.75rem;border-bottom:1px solid #e2e8f0;vertical-align:middle;}
+  table.doc-table td code{font-size:0.78rem;background:#e2e8f0;padding:0.1rem 0.4rem;border-radius:3px;}
+  .badge-get{background:#3b82f6;color:#fff;font-weight:700;font-size:0.75rem;padding:0.2rem 0.55rem;border-radius:4px;display:inline-block;}
+  .badge-post{background:#16a34a;color:#fff;font-weight:700;font-size:0.75rem;padding:0.2rem 0.55rem;border-radius:4px;display:inline-block;}
+  .badge-put{background:#d97706;color:#fff;font-weight:700;font-size:0.75rem;padding:0.2rem 0.55rem;border-radius:4px;display:inline-block;}
+  .badge-del{background:#dc2626;color:#fff;font-weight:700;font-size:0.75rem;padding:0.2rem 0.55rem;border-radius:4px;display:inline-block;}
+  .badge-yes{background:#dcfce7;color:#16a34a;font-weight:600;font-size:0.75rem;padding:0.15rem 0.5rem;border-radius:3px;display:inline-block;}
+  .badge-no{background:#f1f5f9;color:#64748b;font-size:0.75rem;padding:0.15rem 0.5rem;border-radius:3px;display:inline-block;}
+
+  /* ── INFO BOX ── */
+  .info-box{background:#f0fdf4;border:1px solid #bbf7d0;border-left:4px solid var(--verde);border-radius:6px;padding:0.9rem 1.1rem;margin:0.8rem 0 1rem;font-size:0.88rem;color:#166534;}
+  .warn-box{background:#fffbeb;border:1px solid #fde68a;border-left:4px solid #f59e0b;border-radius:6px;padding:0.9rem 1.1rem;margin:0.8rem 0 1rem;font-size:0.88rem;color:#92400e;}
+
+  /* ── GRID TECH ── */
+  .tech-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0.75rem;margin:0.8rem 0;}
+  .tech-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:0.75rem 1rem;}
+  .tech-card .name{font-weight:700;color:var(--negro);font-size:0.88rem;}
+  .tech-card .version{font-size:0.75rem;color:var(--gris-text);margin-bottom:0.3rem;}
+  .tech-card .desc{font-size:0.78rem;color:#64748b;}
+
+  /* ── FOOTER ── */
+  .footer{text-align:center;padding:2rem;color:var(--gris-text);font-size:0.82rem;border-top:1px solid #e2e8f0;margin-top:3rem;}
+
+  /* ── TOC ── */
+  .toc{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:1.5rem 2rem;margin-bottom:2rem;}
+  .toc h2{font-size:1rem;font-weight:700;margin-bottom:1rem;color:var(--negro);}
+  .toc ol{padding-left:1.5rem;}
+  .toc li{margin-bottom:0.3rem;font-size:0.88rem;}
+  .toc a{color:var(--verde-dark);text-decoration:none;font-weight:500;}
+  .toc a:hover{text-decoration:underline;}
+
+  /* ── SCHEMA CARD ── */
+  .schema-header{background:var(--negro);color:#fff;font-weight:700;font-size:0.82rem;padding:0.5rem 0.9rem;border-radius:6px 6px 0 0;display:flex;align-items:center;gap:0.5rem;}
+  .schema-header .model-name{color:var(--amarillo);}
+
+  /* ── RELATION DIAGRAM ── */
+  .rel-box{background:#0f172a;border-radius:8px;padding:1.5rem;color:#e2e8f0;font-family:'Fira Code',monospace;font-size:0.78rem;line-height:1.8;margin:1rem 0;}
+  .rel-box .coll{color:#34d399;}
+  .rel-box .ref{color:#93c5fd;}
+  .rel-box .arrow{color:#fbbf24;}
+  .rel-box .note{color:#9ca3af;}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════ PORTADA -->
+<div class="cover">
+  <div class="cover-top-bar"><h1>🏃 RUNNERS TRAIL GUIDE</h1></div>
+  <div class="cover-subtitle">Documentación Técnica Completa</div>
+  <div class="cover-desc">Aplicación Web Full Stack para Corredores de Senderos</div>
+  <div class="accent-line"></div>
+  <div class="cover-card">
+    <table>
+      <tr><td>Estudiante:</td><td>Miguel Santiago Llanten Valencia</td></tr>
+      <tr><td>Universidad:</td><td>Universidad Autónoma del Cauca</td></tr>
+      <tr><td>Materia:</td><td>Base de Datos Avanzadas</td></tr>
+      <tr><td>Profesor:</td><td>Diego Prado</td></tr>
+      <tr><td>Fecha:</td><td>25 de Mayo del 2026</td></tr>
+    </table>
+  </div>
+  <div class="tech-badges">
+    <span class="tech-badge">Node.js</span>
+    <span class="tech-badge">Express</span>
+    <span class="tech-badge">MongoDB</span>
+    <span class="tech-badge">Mongoose</span>
+    <span class="tech-badge">React</span>
+    <span class="tech-badge">Vite</span>
+    <span class="tech-badge">JWT</span>
+    <span class="tech-badge">bcrypt</span>
+    <span class="tech-badge">Multer</span>
+    <span class="tech-badge">Axios</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ CONTENIDO -->
+<div class="page-header">
+  <span class="brand">🏃 Runners Trail Guide</span>
+  <span class="tag">Documentación Técnica — 2026</span>
+</div>
+
+<div class="container">
+
+<!-- TOC -->
+<div class="toc">
+  <h2>📋 Tabla de Contenido</h2>
+  <ol>
+    <li><a href="#intro">Introducción</a></li>
+    <li><a href="#tech">Stack Tecnológico</a></li>
+    <li><a href="#arch">Arquitectura del Sistema</a></li>
+    <li><a href="#models">Modelos de Base de Datos (MongoDB)</a></li>
+    <li><a href="#api">Documentación Completa de la API REST</a></li>
+    <li><a href="#frontend">Frontend — Páginas y Funcionalidades</a></li>
+    <li><a href="#security">Seguridad</a></li>
+    <li><a href="#run">Guía de Ejecución</a></li>
+    <li><a href="#relations">Diagrama de Relaciones entre Colecciones</a></li>
+    <li><a href="#conclusions">Conclusiones</a></li>
+  </ol>
+</div>
+
+<!-- ══════ 1. INTRODUCCIÓN -->
+<div class="section" id="intro">
+  <h1 class="section-title">1. Introducción</h1>
+  <p><strong>Runners Trail Guide</strong> es una aplicación web full stack diseñada para la comunidad de corredores de senderos y senderistas. La plataforma permite a los usuarios descubrir rutas de carrera, registrar sus actividades deportivas en tiempo real mediante un cronómetro integrado, calificar y comentar senderos, y gestionar sus rutas favoritas. Todo el contenido dinámico —incluyendo usuarios, rutas, actividades, comentarios, calificaciones, fotos y favoritos— se almacena y gestiona exclusivamente en una base de datos <strong>MongoDB</strong>.</p>
+  <p>El proyecto fue desarrollado como ejercicio académico para la materia <strong>Base de Datos Avanzadas</strong>, demostrando el uso de MongoDB como base de datos NoSQL orientada a documentos, junto con una API RESTful completa en Node.js/Express y un frontend moderno en React con Vite.</p>
+
+  <h2 class="subsection-title">1.1 Objetivos del Proyecto</h2>
+  <ul class="doc-list">
+    <li>Implementar una base de datos MongoDB con múltiples colecciones interrelacionadas mediante referencias <code>ObjectId</code>.</li>
+    <li>Construir una API RESTful completa con autenticación JWT, manejo de roles (usuario/admin) y subida de archivos con Multer.</li>
+    <li>Desarrollar un frontend React que consuma todos los endpoints de la API, sin datos quemados en el código.</li>
+    <li>Garantizar que absolutamente toda la información dinámica (usuarios, rutas, actividades, comentarios, calificaciones, favoritos, fotos) se persista en MongoDB.</li>
+    <li>Implementar un panel de administración para la gestión de contenido con control de acceso basado en roles (RBAC).</li>
+  </ul>
+
+  <h2 class="subsection-title">1.2 Alcance de la Aplicación</h2>
+  <p>La aplicación cubre el ciclo completo de un usuario corredor: desde el registro con sus datos personales (nombre, edad, peso, nivel deportivo), pasando por la exploración de rutas con filtros de dificultad y tipo de terreno, hasta el registro de una actividad con cronómetro en vivo que guarda tiempo, distancia, ritmo y calorías en MongoDB. Los administradores pueden crear, editar y eliminar rutas con imágenes desde un panel dedicado.</p>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ══════ 2. TECNOLOGÍAS -->
+<div class="section" id="tech">
+  <h1 class="section-title">2. Stack Tecnológico</h1>
+
+  <h2 class="subsection-title">2.1 Backend</h2>
+  <div class="tech-grid">
+    <div class="tech-card"><div class="name">Node.js</div><div class="version">v18+</div><div class="desc">Entorno de ejecución JavaScript del servidor</div></div>
+    <div class="tech-card"><div class="name">Express.js</div><div class="version">v4.18</div><div class="desc">Framework HTTP para construir la API RESTful</div></div>
+    <div class="tech-card"><div class="name">MongoDB</div><div class="version">v6+</div><div class="desc">Base de datos NoSQL orientada a documentos</div></div>
+    <div class="tech-card"><div class="name">Mongoose</div><div class="version">v8.0</div><div class="desc">ODM para modelar y validar datos en MongoDB</div></div>
+    <div class="tech-card"><div class="name">JSON Web Token</div><div class="version">v9.0</div><div class="desc">Autenticación stateless con tokens firmados</div></div>
+    <div class="tech-card"><div class="name">bcryptjs</div><div class="version">v2.4</div><div class="desc">Hash seguro de contraseñas con salt</div></div>
+    <div class="tech-card"><div class="name">Multer</div><div class="version">v1.4</div><div class="desc">Middleware para subida de archivos e imágenes</div></div>
+    <div class="tech-card"><div class="name">dotenv</div><div class="version">v16.3</div><div class="desc">Gestión de variables de entorno</div></div>
+    <div class="tech-card"><div class="name">CORS</div><div class="version">v2.8</div><div class="desc">Habilitación de peticiones cross-origin</div></div>
+  </div>
+
+  <h2 class="subsection-title">2.2 Frontend</h2>
+  <div class="tech-grid">
+    <div class="tech-card"><div class="name">React</div><div class="version">v19</div><div class="desc">Librería UI declarativa basada en componentes</div></div>
+    <div class="tech-card"><div class="name">Vite</div><div class="version">v8</div><div class="desc">Bundler y servidor de desarrollo ultrarrápido</div></div>
+    <div class="tech-card"><div class="name">React Router DOM</div><div class="version">v7</div><div class="desc">Enrutamiento SPA del lado del cliente</div></div>
+    <div class="tech-card"><div class="name">Axios</div><div class="version">v1.16</div><div class="desc">Cliente HTTP para consumir la API REST</div></div>
+    <div class="tech-card"><div class="name">Tailwind CSS</div><div class="version">v4</div><div class="desc">Framework CSS utility-first para estilos</div></div>
+    <div class="tech-card"><div class="name">Framer Motion</div><div class="version">v12</div><div class="desc">Animaciones fluidas en los componentes</div></div>
+    <div class="tech-card"><div class="name">React Icons</div><div class="version">v5</div><div class="desc">Biblioteca de íconos SVG</div></div>
+    <div class="tech-card"><div class="name">Recharts</div><div class="version">v3</div><div class="desc">Gráficas y visualizaciones de datos</div></div>
+    <div class="tech-card"><div class="name">Context API</div><div class="version">React</div><div class="desc">Estado global de autenticación JWT</div></div>
+  </div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ══════ 3. ARQUITECTURA -->
+<div class="section" id="arch">
+  <h1 class="section-title">3. Arquitectura del Sistema</h1>
+  <p>El proyecto sigue una arquitectura cliente-servidor con separación clara entre frontend y backend. El backend expone una API RESTful que el frontend consume mediante Axios. La autenticación se implementa con JWT sin estado en el servidor.</p>
+
+  <h2 class="subsection-title">3.1 Estructura de Directorios</h2>
+  <div class="code-block">runners-traill-guide/
+├── config/
+│   └── db.js                   → Conexión a MongoDB
+├── controllers/
+│   ├── userController.js       → Registro, login, perfil, estadísticas
+│   ├── routeController.js      → CRUD rutas, calificaciones, favoritos
+│   ├── activityController.js   → Inicio, pausa, finalización de actividades
+│   ├── commentController.js    → CRUD comentarios con foto
+│   └── adminController.js      → Panel admin: gestión rutas y usuarios
+├── middleware/
+│   ├── auth.js                 → Verificación JWT → extrae req.user
+│   ├── admin.js                → Verifica req.user.role === 'admin'
+│   └── upload.js               → Multer: uploadSingle / uploadTrailImages
+├── models/
+│   ├── user.js                 → Schema Usuario con hash bcrypt
+│   ├── route.js                → Schema Trail/Ruta con coordenadas
+│   ├── activity.js             → Schema Actividad con cronómetro y GPS
+│   ├── comment.js              → Schema Comentario con foto opcional
+│   ├── rating.js               → Schema Calificación 1-5
+│   └── favorite.js             → Schema Favorito (relación user-trail)
+├── routes/
+│   ├── userRoutes.js           → /api/users
+│   ├── routeRoutes.js          → /api/routes
+│   ├── activityRoutes.js       → /api/activities
+│   ├── commentRoutes.js        → /api/comments
+│   └── adminRoutes.js          → /api/admin
+├── uploads/                    → Imágenes subidas (auto-creada por Multer)
+├── frontend/src/
+│   ├── context/AuthContext.jsx → Estado global JWT (React Context)
+│   ├── services/               → api.js, authService, trailService,
+│   │                             activityService, adminService
+│   ├── pages/                  → Home, Login, Register, Trails,
+│   │                             TrailDetail, Reviews, AddReview,
+│   │                             Dashboard, Admin, Favorites
+│   ├── components/Navbar/      → Barra de navegación global
+│   └── routes/                 → AppRoutes.jsx, ProtectedRoute.jsx
+├── .env                        → Variables de entorno (MONGODB_URI, JWT_SECRET)
+├── app.js                      → Express: middlewares globales + rutas
+└── index.js                    → Punto de entrada: conecta DB y levanta server</div>
+
+  <h2 class="subsection-title">3.2 Flujo de Autenticación JWT</h2>
+  <div class="code-block">1. Cliente  →  POST /api/users/login  { email, password }
+2. Servidor →  bcryptjs.compare(password, hash_en_mongodb)
+3. Servidor →  jwt.sign({ id: user._id }, JWT_SECRET, { expiresIn: '7d' })
+4. Servidor →  Retorna token al cliente
+5. Cliente  →  localStorage.setItem('token', token)
+6. Cliente  →  Axios interceptor: config.headers.Authorization = 'Bearer ' + token
+7. Servidor →  middleware auth.js: jwt.verify(token) → req.user = User.findById(decoded.id)
+8. Servidor →  Procesa la petición con req.user disponible</div>
+
+  <h2 class="subsection-title">3.3 Flujo de Subida de Imágenes</h2>
+  <div class="code-block">1. Frontend  →  FormData con campo 'foto' o 'imagen' + 'imagenRecorrido'
+2. Axios     →  Content-Type: multipart/form-data
+3. Multer    →  Filtra por MIME type (solo imágenes) + límite 5-10 MB
+4. Multer    →  Genera nombre único: Date.now() + random + extension
+5. Multer    →  Guarda físico en /uploads/nombre_unico.jpg
+6. Controller →  req.file.filename (single) o req.files.campo[0].filename
+7. MongoDB   →  Guarda solo el nombre del archivo en el documento
+8. Frontend  →  Muestra imagen con URL: /uploads/nombre_archivo</div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ══════ 4. MODELOS MONGODB -->
+<div class="section" id="models">
+  <h1 class="section-title">4. Modelos de Base de Datos (MongoDB)</h1>
+  <p>La base de datos <code>runners_trail_guide</code> contiene 6 colecciones. Mongoose valida los datos antes de insertarlos, garantizando integridad referencial mediante <code>ObjectId</code> y restricciones de unicidad.</p>
+
+  <h2 class="subsection-title">4.1 Colección: users</h2>
+  <p>Almacena todos los usuarios registrados. Las contraseñas se guardan como hash bcrypt con 12 rondas de salt, nunca en texto plano. El campo <code>role</code> controla el acceso al panel de administración.</p>
+  <table class="doc-table">
+    <thead><tr><th>Campo</th><th>Tipo</th><th>Requerido</th><th>Descripción</th></tr></thead>
+    <tbody>
+      <tr><td><code>_id</code></td><td>ObjectId</td><td><span class="badge-yes">Sí</span></td><td>Identificador único generado por MongoDB</td></tr>
+      <tr><td><code>nombre</code></td><td>String</td><td><span class="badge-yes">Sí</span></td><td>Nombre completo del usuario</td></tr>
+      <tr><td><code>email</code></td><td>String</td><td><span class="badge-yes">Sí</span></td><td>Email único (índice), usado para login</td></tr>
+      <tr><td><code>password</code></td><td>String</td><td><span class="badge-yes">Sí</span></td><td>Hash bcrypt de la contraseña (select: false — no se devuelve en queries)</td></tr>
+      <tr><td><code>edad</code></td><td>Number</td><td><span class="badge-no">No</span></td><td>Edad del usuario (validación: 10-100 años)</td></tr>
+      <tr><td><code>peso</code></td><td>Number</td><td><span class="badge-no">No</span></td><td>Peso en kilogramos</td></tr>
+      <tr><td><code>nivel</code></td><td>String</td><td><span class="badge-no">No</span></td><td>Enum: principiante | intermedio | avanzado (default: principiante)</td></tr>
+      <tr><td><code>foto</code></td><td>String</td><td><span class="badge-no">No</span></td><td>Nombre del archivo de foto de perfil guardado en /uploads/</td></tr>
+      <tr><td><code>role</code></td><td>String</td><td><span class="badge-no">No</span></td><td>Enum: user | admin (default: user)</td></tr>
+      <tr><td><code>createdAt</code></td><td>Date</td><td><span class="badge-yes">Sí</span></td><td>Fecha de creación (generado automáticamente por timestamps: true)</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="subsection-title">4.2 Colección: trails</h2>
+  <p>Almacena las rutas de carrera con información geográfica y descriptiva. Soporta dos imágenes: portada y mapa del recorrido.</p>
+  <table class="doc-table">
+    <thead><tr><th>Campo</th><th>Tipo</th><th>Requerido</th><th>Descripción</th></tr></thead>
+    <tbody>
+      <tr><td><code>_id</code></td><td>ObjectId</td><td><span class="badge-yes">Sí</span></td><td>Identificador único</td></tr>
+      <tr><td><code>nombre</code></td><td>String</td><td><span class="badge-yes">Sí</span></td><td>Nombre de la ruta</td></tr>
+      <tr><td><code>descripcion</code></td><td>String</td><td><span class="badge-yes">Sí</span></td><td>Descripción detallada del sendero</td></tr>
+      <tr><td><code>coordenadas</code></td><td>[{lat, lng}]</td><td><span class="badge-no">No</span></td><td>Array de coordenadas GPS del recorrido</td></tr>
+      <tr><td><code>distancia</code></td><td>Number</td><td><span class="badge-yes">Sí</span></td><td>Distancia total en kilómetros</td></tr>
+      <tr><td><code>dificultad</code></td><td>String</td><td><span class="badge-yes">Sí</span></td><td>Enum: facil | moderada | dificil | experto</td></tr>
+      <tr><td><code>tipoTerreno</code></td><td>String</td><td><span class="badge-no">No</span></td><td>Enum: asfalto | tierra | montaña | mixto</td></tr>
+      <tr><td><code>elevacion</code></td><td>Number</td><td><span class="badge-no">No</span></td><td>Desnivel positivo en metros</td></tr>
+      <tr><td><code>tiempoEstimado</code></td><td>Number</td><td><span class="badge-no">No</span></td><td>Tiempo estimado en minutos</td></tr>
+      <tr><td><code>imagen</code></td><td>String</td><td><span class="badge-no">No</span></td><td>Nombre del archivo de imagen principal guardado en /uploads/</td></tr>
+      <tr><td><code>imagenRecorrido</code></td><td>String</td><td><span class="badge-no">No</span></td><td>Nombre del archivo de imagen del mapa del recorrido</td></tr>
+      <tr><td><code>creadoPor</code></td><td>ObjectId</td><td><span class="badge-yes">Sí</span></td><td>Referencia al usuario creador (ref: User)</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="subsection-title">4.3 Colección: activities</h2>
+  <p>Registra cada sesión de carrera. Incluye el estado del cronómetro, métricas deportivas finales y coordenadas GPS en tiempo real.</p>
+  <table class="doc-table">
+    <thead><tr><th>Campo</th><th>Tipo</th><th>Requerido</th><th>Descripción</th></tr></thead>
+    <tbody>
+      <tr><td><code>usuarioId</code></td><td>ObjectId</td><td><span class="badge-yes">Sí</span></td><td>Referencia al usuario (ref: User)</td></tr>
+      <tr><td><code>rutaId</code></td><td>ObjectId</td><td><span class="badge-no">No</span></td><td>Referencia a la ruta seguida (ref: Trail). Null si es actividad libre.</td></tr>
+      <tr><td><code>estado</code></td><td>String</td><td><span class="badge-yes">Sí</span></td><td>Enum: iniciada | pausada | finalizada</td></tr>
+      <tr><td><code>tiempo</code></td><td>Number</td><td><span class="badge-no">No</span></td><td>Duración total en segundos (se guarda al finalizar)</td></tr>
+      <tr><td><code>distancia</code></td><td>Number</td><td><span class="badge-no">No</span></td><td>Distancia recorrida en km</td></tr>
+      <tr><td><code>ritmo</code></td><td>Number</td><td><span class="badge-no">No</span></td><td>Ritmo promedio en min/km</td></tr>
+      <tr><td><code>calorias</code></td><td>Number</td><td><span class="badge-no">No</span></td><td>Calorías estimadas quemadas</td></tr>
+      <tr><td><code>coordenadas</code></td><td>[{lat,lng,ts}]</td><td><span class="badge-no">No</span></td><td>Ruta GPS grabada con timestamp por punto</td></tr>
+      <tr><td><code>fecha</code></td><td>Date</td><td><span class="badge-yes">Sí</span></td><td>Fecha y hora de inicio de la actividad</td></tr>
+      <tr><td><code>fechaFin</code></td><td>Date</td><td><span class="badge-no">No</span></td><td>Fecha y hora de finalización</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="subsection-title">4.4 Colección: comments</h2>
+  <table class="doc-table">
+    <thead><tr><th>Campo</th><th>Tipo</th><th>Requerido</th><th>Descripción</th></tr></thead>
+    <tbody>
+      <tr><td><code>rutaId</code></td><td>ObjectId</td><td><span class="badge-yes">Sí</span></td><td>Ruta comentada (ref: Trail)</td></tr>
+      <tr><td><code>usuarioId</code></td><td>ObjectId</td><td><span class="badge-yes">Sí</span></td><td>Autor del comentario (ref: User)</td></tr>
+      <tr><td><code>texto</code></td><td>String</td><td><span class="badge-yes">Sí</span></td><td>Texto del comentario (máximo 500 caracteres)</td></tr>
+      <tr><td><code>foto</code></td><td>String</td><td><span class="badge-no">No</span></td><td>Nombre del archivo de imagen adjunta guardado en /uploads/</td></tr>
+      <tr><td><code>createdAt</code></td><td>Date</td><td><span class="badge-yes">Sí</span></td><td>Fecha de publicación (timestamps automático)</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="subsection-title">4.5 Colección: ratings</h2>
+  <p>Índice único compuesto <code>(rutaId + usuarioId)</code> garantiza que un usuario solo pueda calificar una ruta una vez.</p>
+  <table class="doc-table">
+    <thead><tr><th>Campo</th><th>Tipo</th><th>Requerido</th><th>Descripción</th></tr></thead>
+    <tbody>
+      <tr><td><code>rutaId</code></td><td>ObjectId</td><td><span class="badge-yes">Sí</span></td><td>Ruta calificada (ref: Trail)</td></tr>
+      <tr><td><code>usuarioId</code></td><td>ObjectId</td><td><span class="badge-yes">Sí</span></td><td>Usuario que califica (ref: User)</td></tr>
+      <tr><td><code>puntuacion</code></td><td>Number</td><td><span class="badge-yes">Sí</span></td><td>Puntuación del 1 al 5 (validación min/max)</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="subsection-title">4.6 Colección: favorites</h2>
+  <p>Índice único compuesto <code>(usuarioId + rutaId)</code> evita duplicados. Permite toggle: si existe lo elimina, si no existe lo crea.</p>
+  <table class="doc-table">
+    <thead><tr><th>Campo</th><th>Tipo</th><th>Requerido</th><th>Descripción</th></tr></thead>
+    <tbody>
+      <tr><td><code>usuarioId</code></td><td>ObjectId</td><td><span class="badge-yes">Sí</span></td><td>Usuario propietario (ref: User)</td></tr>
+      <tr><td><code>rutaId</code></td><td>ObjectId</td><td><span class="badge-yes">Sí</span></td><td>Ruta guardada como favorita (ref: Trail)</td></tr>
+      <tr><td><code>createdAt</code></td><td>Date</td><td><span class="badge-yes">Sí</span></td><td>Fecha en que se guardó como favorita</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ══════ 5. API REST -->
+<div class="section" id="api">
+  <h1 class="section-title">5. Documentación Completa de la API REST</h1>
+  <div class="info-box">
+    <strong>URL Base:</strong> <code>http://localhost:3000/api</code><br>
+    <strong>Formato de respuesta:</strong> <code>{ "success": true/false, "data": {...}, "message": "..." }</code><br>
+    <strong>Autenticación:</strong> Header <code>Authorization: Bearer &lt;token&gt;</code>
+  </div>
+
+  <h2 class="subsection-title">5.1 Módulo Usuarios — /api/users</h2>
+  <table class="doc-table">
+    <thead><tr><th>Método</th><th>Endpoint</th><th>Auth</th><th>Descripción</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge-post">POST</span></td><td><code>/register</code></td><td><span class="badge-no">No</span></td><td>Registrar nuevo usuario. Body: nombre, email, password, edad?, peso?, nivel?</td></tr>
+      <tr><td><span class="badge-post">POST</span></td><td><code>/login</code></td><td><span class="badge-no">No</span></td><td>Iniciar sesión. Body: email, password. Retorna JWT token válido por 7 días.</td></tr>
+      <tr><td><span class="badge-get">GET</span></td><td><code>/profile</code></td><td><span class="badge-yes">Sí</span></td><td>Obtener perfil completo del usuario autenticado.</td></tr>
+      <tr><td><span class="badge-put">PUT</span></td><td><code>/profile</code></td><td><span class="badge-yes">Sí</span></td><td>Actualizar perfil. FormData: nombre?, edad?, peso?, nivel?, foto? (imagen).</td></tr>
+      <tr><td><span class="badge-del">DELETE</span></td><td><code>/profile</code></td><td><span class="badge-yes">Sí</span></td><td>Eliminar cuenta y todas sus actividades y favoritos de MongoDB.</td></tr>
+      <tr><td><span class="badge-get">GET</span></td><td><code>/stats</code></td><td><span class="badge-yes">Sí</span></td><td>Estadísticas: totalActividades, totalKm, promedioRitmo, mejorTiempo.</td></tr>
+    </tbody>
+  </table>
+  <h3 class="sub-sub-title">Ejemplo — Registro (POST /api/users/register):</h3>
+  <div class="code-block">// Request Body (JSON):
+{
+  "nombre": "Miguel Llanten",
+  "email": "miguel@uac.edu.co",
+  "password": "mi_clave_123",
+  "edad": 22,
+  "peso": 70,
+  "nivel": "intermedio"
+}
+
+// Response 201 Created:
+{
+  "success": true,
+  "message": "Usuario registrado exitosamente.",
+  "data": {
+    "_id": "665a1b2c3d4e5f6a7b8c9d0e",
+    "nombre": "Miguel Llanten",
+    "email": "miguel@uac.edu.co",
+    "nivel": "intermedio",
+    "role": "user",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
+  }
+}</div>
+
+  <h2 class="subsection-title">5.2 Módulo Rutas (Trails) — /api/routes</h2>
+  <table class="doc-table">
+    <thead><tr><th>Método</th><th>Endpoint</th><th>Auth</th><th>Descripción</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge-get">GET</span></td><td><code>/</code></td><td><span class="badge-no">No</span></td><td>Listar rutas. Query params: dificultad, tipoTerreno, distanciaMin, distanciaMax. Incluye promedioCalificacion.</td></tr>
+      <tr><td><span class="badge-get">GET</span></td><td><code>/favorites</code></td><td><span class="badge-yes">Sí</span></td><td>Rutas guardadas como favoritas del usuario autenticado.</td></tr>
+      <tr><td><span class="badge-get">GET</span></td><td><code>/:id</code></td><td><span class="badge-no">No</span></td><td>Detalle de una ruta con promedio y total de calificaciones.</td></tr>
+      <tr><td><span class="badge-post">POST</span></td><td><code>/</code></td><td><span class="badge-yes">Sí</span></td><td>Crear ruta. FormData: nombre, descripcion, distancia, dificultad, imagen?, imagenRecorrido?</td></tr>
+      <tr><td><span class="badge-put">PUT</span></td><td><code>/:id</code></td><td><span class="badge-yes">Sí</span></td><td>Actualizar ruta (solo el creador). FormData con campos a modificar.</td></tr>
+      <tr><td><span class="badge-del">DELETE</span></td><td><code>/:id</code></td><td><span class="badge-yes">Sí</span></td><td>Eliminar ruta (solo el creador). Borra también ratings y favoritos.</td></tr>
+      <tr><td><span class="badge-post">POST</span></td><td><code>/:id/rate</code></td><td><span class="badge-yes">Sí</span></td><td>Calificar ruta. Body: { puntuacion: 1-5 }. Actualiza si ya calificó.</td></tr>
+      <tr><td><span class="badge-post">POST</span></td><td><code>/:id/favorite</code></td><td><span class="badge-yes">Sí</span></td><td>Toggle favorito: guarda o elimina según estado actual. Retorna { favorito: true/false }</td></tr>
+    </tbody>
+  </table>
+  <h3 class="sub-sub-title">Filtros de búsqueda (GET /api/routes):</h3>
+  <div class="code-block">GET /api/routes?dificultad=moderada&tipoTerreno=montana&distanciaMin=5&distanciaMax=20</div>
+
+  <h2 class="subsection-title">5.3 Módulo Actividades — /api/activities</h2>
+  <div class="warn-box">Todos los endpoints de este módulo requieren autenticación JWT.</div>
+  <table class="doc-table">
+    <thead><tr><th>Método</th><th>Endpoint</th><th>Auth</th><th>Descripción</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge-get">GET</span></td><td><code>/</code></td><td><span class="badge-yes">Sí</span></td><td>Historial de actividades del usuario (últimas 20, ordenadas por fecha).</td></tr>
+      <tr><td><span class="badge-get">GET</span></td><td><code>/active</code></td><td><span class="badge-yes">Sí</span></td><td>Actividad activa actual (estado: iniciada o pausada). Retorna null si no hay ninguna.</td></tr>
+      <tr><td><span class="badge-post">POST</span></td><td><code>/start</code></td><td><span class="badge-yes">Sí</span></td><td>Iniciar actividad. Body: { rutaId?: string }. Error si ya hay una activa.</td></tr>
+      <tr><td><span class="badge-put">PUT</span></td><td><code>/:id/toggle-pause</code></td><td><span class="badge-yes">Sí</span></td><td>Pausar si está corriendo, reanudar si está pausada.</td></tr>
+      <tr><td><span class="badge-put">PUT</span></td><td><code>/:id/finish</code></td><td><span class="badge-yes">Sí</span></td><td>Finalizar y guardar en MongoDB. Body: { tiempo, distancia, ritmo, calorias }.</td></tr>
+    </tbody>
+  </table>
+  <h3 class="sub-sub-title">Ejemplo — Finalizar actividad:</h3>
+  <div class="code-block">// PUT /api/activities/665a.../finish
+// Body:
+{ "tiempo": 3600, "distancia": 10.5, "ritmo": 5.71, "calorias": 480 }
+
+// Response 200:
+{
+  "success": true,
+  "message": "Actividad finalizada.",
+  "data": { "_id": "...", "estado": "finalizada", "tiempo": 3600, "distancia": 10.5, ... }
+}</div>
+
+  <h2 class="subsection-title">5.4 Módulo Comentarios — /api/comments</h2>
+  <table class="doc-table">
+    <thead><tr><th>Método</th><th>Endpoint</th><th>Auth</th><th>Descripción</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge-get">GET</span></td><td><code>/:rutaId</code></td><td><span class="badge-no">No</span></td><td>Obtener todos los comentarios de una ruta con datos del autor populados.</td></tr>
+      <tr><td><span class="badge-post">POST</span></td><td><code>/:rutaId</code></td><td><span class="badge-yes">Sí</span></td><td>Publicar comentario. FormData: texto (requerido), foto? (imagen adjunta guardada en MongoDB).</td></tr>
+      <tr><td><span class="badge-put">PUT</span></td><td><code>/:id</code></td><td><span class="badge-yes">Sí</span></td><td>Editar comentario (solo el autor). Body: { texto }.</td></tr>
+      <tr><td><span class="badge-del">DELETE</span></td><td><code>/:id</code></td><td><span class="badge-yes">Sí</span></td><td>Eliminar comentario (solo el autor puede eliminar el suyo).</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="subsection-title">5.5 Módulo Admin — /api/admin</h2>
+  <div class="warn-box">Todos los endpoints requieren autenticación JWT <strong>y</strong> rol <code>admin</code>.</div>
+  <table class="doc-table">
+    <thead><tr><th>Método</th><th>Endpoint</th><th>Auth</th><th>Descripción</th></tr></thead>
+    <tbody>
+      <tr><td><span class="badge-get">GET</span></td><td><code>/stats</code></td><td><span class="badge-yes">Admin</span></td><td>Estadísticas globales: totalUsers, totalTrails, totalActivities.</td></tr>
+      <tr><td><span class="badge-get">GET</span></td><td><code>/routes</code></td><td><span class="badge-yes">Admin</span></td><td>Listar todas las rutas con stats (calificaciones, total actividades).</td></tr>
+      <tr><td><span class="badge-post">POST</span></td><td><code>/routes</code></td><td><span class="badge-yes">Admin</span></td><td>Crear ruta. FormData con todos los campos + imagen + imagenRecorrido.</td></tr>
+      <tr><td><span class="badge-put">PUT</span></td><td><code>/routes/:id</code></td><td><span class="badge-yes">Admin</span></td><td>Actualizar cualquier ruta sin restricción de creador. Reemplaza imágenes si se envían.</td></tr>
+      <tr><td><span class="badge-del">DELETE</span></td><td><code>/routes/:id</code></td><td><span class="badge-yes">Admin</span></td><td>Eliminar ruta + imágenes físicas del servidor + ratings + favoritos + actividades.</td></tr>
+      <tr><td><span class="badge-get">GET</span></td><td><code>/users</code></td><td><span class="badge-yes">Admin</span></td><td>Listar todos los usuarios registrados en el sistema.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ══════ 6. FRONTEND -->
+<div class="section" id="frontend">
+  <h1 class="section-title">6. Frontend — Páginas y Funcionalidades</h1>
+  <p>El frontend es una SPA (Single Page Application) en React 19 + Vite. La comunicación con el backend es exclusivamente a través de Axios. <strong>No existe ningún dato quemado en el código</strong> — todo proviene de la API y se guarda en MongoDB.</p>
+
+  <table class="doc-table">
+    <thead><tr><th>Página</th><th>Ruta URL</th><th>Acceso</th><th>Descripción y conexión con la API</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Home</strong></td><td><code>/</code></td><td>Público</td><td>Página de inicio con presentación de la app y accesos rápidos.</td></tr>
+      <tr><td><strong>Login</strong></td><td><code>/login</code></td><td>Público</td><td>Formulario de login. Llama POST /api/users/login. Guarda JWT en localStorage.</td></tr>
+      <tr><td><strong>Register</strong></td><td><code>/register</code></td><td>Público</td><td>Registro con nombre, email, contraseña, edad, peso y nivel. POST /api/users/register.</td></tr>
+      <tr><td><strong>Trails</strong></td><td><code>/trails</code></td><td>Público</td><td>Lista rutas con filtros. GET /api/routes?filters. Toggle favoritos. Imágenes desde /uploads.</td></tr>
+      <tr><td><strong>Trail Detail</strong></td><td><code>/trails/:id</code></td><td>Público</td><td>Detalle de ruta, calificación con estrellas (POST /rate), toggle favorito, botón iniciar actividad.</td></tr>
+      <tr><td><strong>Reviews</strong></td><td><code>/trails/:id/reviews</code></td><td>Público</td><td>Comentarios reales de MongoDB con foto si se subió. GET /api/comments/:rutaId.</td></tr>
+      <tr><td><strong>Add Review</strong></td><td><code>/trails/:id/reviews/add</code></td><td>Privado</td><td>Formulario con calificación (1-5), texto y foto real. POST /api/comments + POST /api/routes/:id/rate.</td></tr>
+      <tr><td><strong>Dashboard</strong></td><td><code>/dashboard</code></td><td>Privado</td><td>Cronómetro en vivo, estadísticas del usuario, formulario de edición de perfil con foto.</td></tr>
+      <tr><td><strong>Favorites</strong></td><td><code>/favorites</code></td><td>Privado</td><td>Rutas guardadas del usuario. GET /api/routes/favorites. Toggle para eliminar.</td></tr>
+      <tr><td><strong>Admin</strong></td><td><code>/admin</code></td><td>Solo Admin</td><td>Estadísticas globales, CRUD completo de rutas con imágenes. Solo rol admin.</td></tr>
+    </tbody>
+  </table>
+
+  <h2 class="subsection-title">6.1 Gestión de Estado de Autenticación</h2>
+  <p>El contexto <code>AuthContext</code> (React Context API) gestiona el estado global de autenticación. Al hacer login, el token JWT y los datos del usuario se almacenan en <code>localStorage</code> para persistir entre recargas. Cada petición HTTP incluye automáticamente el token a través de un interceptor de Axios.</p>
+  <div class="code-block">// services/api.js — Interceptor automático de JWT
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem('token')
+  if (token) config.headers.Authorization = `Bearer ${token}`
+  return config
+})</div>
+
+  <h2 class="subsection-title">6.2 Servicios de la API (Frontend)</h2>
+  <table class="doc-table">
+    <thead><tr><th>Archivo</th><th>Funciones exportadas</th></tr></thead>
+    <tbody>
+      <tr><td><code>authService.js</code></td><td>registerUser, loginUser, getProfile, updateProfile (FormData), getUserStats</td></tr>
+      <tr><td><code>trailService.js</code></td><td>getAllTrails, getTrailById, createTrail, rateTrail, toggleFavorite, getFavorites, getComments, createComment (FormData+foto), deleteComment</td></tr>
+      <tr><td><code>activityService.js</code></td><td>startActivity, getActiveActivity, togglePause, finishActivity, getUserActivities</td></tr>
+      <tr><td><code>adminService.js</code></td><td>getAdminStats, getAdminTrails, getAdminUsers, adminCreateTrail, adminUpdateTrail, adminDeleteTrail</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ══════ 7. SEGURIDAD -->
+<div class="section" id="security">
+  <h1 class="section-title">7. Seguridad</h1>
+  <table class="doc-table">
+    <thead><tr><th>Aspecto</th><th>Implementación</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Contraseñas</strong></td><td>Nunca se almacenan en texto plano. bcryptjs con 12 rondas de salt genera un hash irreversible antes de guardar en MongoDB. El campo password tiene <code>select: false</code> para no devolverse en consultas.</td></tr>
+      <tr><td><strong>Autenticación JWT</strong></td><td>Tokens firmados con JWT_SECRET en .env. Expiran en 7 días. El middleware auth.js verifica la firma criptográfica en cada petición protegida.</td></tr>
+      <tr><td><strong>Control de roles</strong></td><td>Middleware admin.js verifica <code>req.user.role === 'admin'</code> antes de permitir acceso al panel de administración.</td></tr>
+      <tr><td><strong>Autorización por recurso</strong></td><td>Los controladores verifican que el usuario autenticado sea el propietario del recurso (comentario, actividad, ruta) antes de permitir modificación o eliminación.</td></tr>
+      <tr><td><strong>Validación de datos</strong></td><td>Mongoose valida tipos, enums, longitudes y campos requeridos antes de insertar en MongoDB. Express maneja errores de validación con respuestas JSON estandarizadas.</td></tr>
+      <tr><td><strong>Subida de archivos</strong></td><td>Multer filtra archivos por tipo MIME (solo imágenes: jpeg, jpg, png, webp, gif) y limita el tamaño máximo a 5-10 MB según el contexto.</td></tr>
+      <tr><td><strong>Variables de entorno</strong></td><td>MONGODB_URI y JWT_SECRET en .env excluido del control de versiones via .gitignore.</td></tr>
+      <tr><td><strong>CORS</strong></td><td>Configurado para aceptar solo orígenes específicos: localhost:5173 y localhost:3000.</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══════ 8. EJECUCIÓN -->
+<div class="section" id="run">
+  <h1 class="section-title">8. Guía de Ejecución</h1>
+
+  <h2 class="subsection-title">8.1 Requisitos Previos</h2>
+  <ul class="doc-list">
+    <li>Node.js versión 18 o superior</li>
+    <li>MongoDB Community Server 6+ (local) o cuenta en MongoDB Atlas</li>
+    <li>npm (incluido con Node.js)</li>
+  </ul>
+
+  <h2 class="subsection-title">8.2 Arrancar el Backend</h2>
+  <div class="code-block"># Terminal 1 — en la carpeta raíz del proyecto
+npm install
+npm run dev
+
+# Salida esperada:
+# ✅ MongoDB conectado: localhost
+# 🚀 Servidor corriendo en http://localhost:3000</div>
+
+  <h2 class="subsection-title">8.3 Arrancar el Frontend</h2>
+  <div class="code-block"># Terminal 2 — en la carpeta frontend/
+cd frontend
+npm install
+npm run dev
+
+# Salida esperada:
+# ➜  Local:   http://localhost:5173/</div>
+
+  <h2 class="subsection-title">8.4 Crear Usuario Administrador</h2>
+  <div class="code-block"># En MongoDB Compass o mongosh:
+use runners_trail_guide
+db.users.updateOne(
+  { email: "tu@email.com" },
+  { $set: { role: "admin" } }
+)</div>
+
+  <h2 class="subsection-title">8.5 Variables de Entorno (.env)</h2>
+  <div class="code-block">PORT=3000
+MONGODB_URI=mongodb://localhost:27017/runners_trail_guide
+JWT_SECRET=runners_trail_guide_secret_2024_xK9#mP$qR7!vL2nZ
+JWT_EXPIRES_IN=7d
+NODE_ENV=development</div>
+</div>
+
+<div class="page-break"></div>
+
+<!-- ══════ 9. RELACIONES -->
+<div class="section" id="relations">
+  <h1 class="section-title">9. Diagrama de Relaciones entre Colecciones</h1>
+  <p>Las colecciones se relacionan mediante referencias <code>ObjectId</code> (patrón de referencia de MongoDB), usando <code>.populate()</code> de Mongoose para obtener los documentos relacionados en una sola consulta.</p>
+
+  <div class="rel-box">
+<span class="coll">users</span>
+  │
+  ├──<span class="arrow">──[creadoPor]──→</span> <span class="coll">trails</span>         <span class="note">N:1 — una ruta tiene un creador</span>
+  │
+  ├──<span class="arrow">──[usuarioId]──→</span> <span class="coll">activities</span>     <span class="note">1:N — un usuario tiene muchas actividades</span>
+  │                                      <span class="arrow">──[rutaId]──→</span> <span class="coll">trails</span>   <span class="note">N:1 actividad en una ruta</span>
+  │
+  ├──<span class="arrow">──[usuarioId]──→</span> <span class="coll">comments</span>       <span class="note">1:N — un usuario publica muchos comentarios</span>
+  │                                      <span class="arrow">──[rutaId]──→</span> <span class="coll">trails</span>   <span class="note">N:1 comentario en una ruta</span>
+  │
+  ├──<span class="arrow">──[usuarioId]──→</span> <span class="coll">ratings</span>        <span class="note">1:N — un usuario califica muchas rutas</span>
+  │                                      <span class="arrow">──[rutaId]──→</span> <span class="coll">trails</span>   <span class="note">INDEX ÚNICO (user+ruta)</span>
+  │
+  └──<span class="arrow">──[usuarioId]──→</span> <span class="coll">favorites</span>      <span class="note">N:M — usuario guarda muchas rutas</span>
+                                         <span class="arrow">──[rutaId]──→</span> <span class="coll">trails</span>   <span class="note">INDEX ÚNICO (user+ruta)</span></div>
+
+  <table class="doc-table">
+    <thead><tr><th>Colección origen</th><th>Campo referencia</th><th>Colección destino</th><th>Tipo de relación</th></tr></thead>
+    <tbody>
+      <tr><td>trails</td><td><code>creadoPor</code></td><td>users</td><td>Muchos a uno (N:1)</td></tr>
+      <tr><td>activities</td><td><code>usuarioId</code></td><td>users</td><td>Muchos a uno (N:1)</td></tr>
+      <tr><td>activities</td><td><code>rutaId</code></td><td>trails</td><td>Muchos a uno (N:1)</td></tr>
+      <tr><td>comments</td><td><code>usuarioId</code></td><td>users</td><td>Muchos a uno (N:1)</td></tr>
+      <tr><td>comments</td><td><code>rutaId</code></td><td>trails</td><td>Muchos a uno (N:1)</td></tr>
+      <tr><td>ratings</td><td><code>usuarioId + rutaId</code></td><td>users + trails</td><td>1:1 por combinación (índice único)</td></tr>
+      <tr><td>favorites</td><td><code>usuarioId + rutaId</code></td><td>users + trails</td><td>Muchos a muchos N:M (índice único)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- ══════ 10. CONCLUSIONES -->
+<div class="section" id="conclusions">
+  <h1 class="section-title">10. Conclusiones</h1>
+
+  <h2 class="subsection-title">Persistencia Total en MongoDB</h2>
+  <p>El 100% de los datos dinámicos de la aplicación se almacena en MongoDB. No existe ningún dato quemado en el código que deba estar en la base de datos. Las 6 colecciones (users, trails, activities, comments, ratings, favorites) almacenan toda la información operativa del sistema, incluyendo los nombres de archivos de imágenes subidas.</p>
+
+  <h2 class="subsection-title">API RESTful Completa</h2>
+  <p>Se implementaron 25 endpoints organizados en 5 módulos (users, routes, activities, comments, admin). Cada endpoint tiene manejo de errores, validación de datos con Mongoose, y respuestas JSON estandarizadas con el formato <code>{ success, data, message }</code>.</p>
+
+  <h2 class="subsection-title">Seguridad Robusta</h2>
+  <p>La autenticación JWT, el hash de contraseñas con bcrypt (12 rondas), el control de roles y la validación de propiedad de recursos garantizan que los datos de cada usuario estén protegidos correctamente. Las contraseñas nunca se transmiten ni almacenan en texto plano.</p>
+
+  <h2 class="subsection-title">Frontend 100% Conectado</h2>
+  <p>Todas las páginas del frontend consumen datos reales de la API. Las imágenes (perfil, rutas, comentarios) se suben mediante FormData/Multer, se guardan en el servidor y su referencia queda en MongoDB. No hay imágenes o datos de demostración quemados en el código.</p>
+
+  <h2 class="subsection-title">Arquitectura Escalable</h2>
+  <p>La separación en capas (modelos → controladores → rutas → middleware) facilita el mantenimiento y la extensión futura del sistema. El proxy de Vite permite desplegar frontend y backend en el mismo dominio sin problemas de CORS en producción.</p>
+
+  <div style="margin-top:3rem;border-top:1px solid #e2e8f0;padding-top:2rem;text-align:center;color:#6b7280;">
+    <p style="font-weight:700;color:#1e293b;font-size:1rem;margin-bottom:0.3rem;">Miguel Santiago Llanten Valencia</p>
+    <p style="margin-bottom:0.2rem;">Universidad Autónoma del Cauca</p>
+    <p style="margin-bottom:0.2rem;">Base de Datos Avanzadas — Profesor Diego Prado</p>
+    <p>25 de Mayo del 2026</p>
+  </div>
+</div>
+
+</div><!-- /container -->
+</body>
+</html>

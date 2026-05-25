@@ -1,0 +1,120 @@
+[{
+  "_id": {
+    "$oid": "6a13d2b8140cc6d3e58c7322"
+  },
+  "usuarioId": {
+    "$oid": "6a13ca9a0bffb41c61c6dc09"
+  },
+  "rutaId": {
+    "$oid": "6a01ce60502021f4df73e4d8"
+  },
+  "estado": "finalizada",
+  "tiempo": 1,
+  "distancia": 8.5,
+  "ritmo": 0,
+  "calorias": 0,
+  "fecha": {
+    "$date": "2026-05-25T04:40:24.816Z"
+  },
+  "fechaFin": {
+    "$date": "2026-05-25T04:40:25.986Z"
+  },
+  "coordenadas": [],
+  "createdAt": {
+    "$date": "2026-05-25T04:40:24.822Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-25T04:40:25.987Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a14484cc820ad468953f640"
+  },
+  "usuarioId": {
+    "$oid": "6a13ca9a0bffb41c61c6dc09"
+  },
+  "rutaId": {
+    "$oid": "6a01ce60502021f4df73e4e7"
+  },
+  "estado": "finalizada",
+  "tiempo": 14,
+  "distancia": 0,
+  "ritmo": 0,
+  "calorias": 1,
+  "fecha": {
+    "$date": "2026-05-25T13:02:04.864Z"
+  },
+  "fechaFin": {
+    "$date": "2026-05-25T13:02:19.904Z"
+  },
+  "coordenadas": [],
+  "createdAt": {
+    "$date": "2026-05-25T13:02:04.870Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-25T13:02:19.905Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a144892c820ad468953f6db"
+  },
+  "usuarioId": {
+    "$oid": "6a13ca9a0bffb41c61c6dc09"
+  },
+  "rutaId": {
+    "$oid": "6a01ce60502021f4df73e4e7"
+  },
+  "estado": "finalizada",
+  "tiempo": 6,
+  "distancia": 18.7,
+  "ritmo": 0.01,
+  "calorias": 1,
+  "fecha": {
+    "$date": "2026-05-25T13:03:14.058Z"
+  },
+  "fechaFin": {
+    "$date": "2026-05-25T13:03:20.173Z"
+  },
+  "coordenadas": [],
+  "createdAt": {
+    "$date": "2026-05-25T13:03:14.059Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-25T13:03:20.173Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a1448c2c820ad468953f70d"
+  },
+  "usuarioId": {
+    "$oid": "6a13ca9a0bffb41c61c6dc09"
+  },
+  "rutaId": {
+    "$oid": "6a01ce60502021f4df73e4dd"
+  },
+  "estado": "finalizada",
+  "tiempo": 3,
+  "distancia": 0,
+  "ritmo": 0,
+  "calorias": 0,
+  "fecha": {
+    "$date": "2026-05-25T13:04:02.814Z"
+  },
+  "fechaFin": {
+    "$date": "2026-05-25T13:04:06.811Z"
+  },
+  "coordenadas": [],
+  "createdAt": {
+    "$date": "2026-05-25T13:04:02.815Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-25T13:04:06.811Z"
+  },
+  "__v": 0
+}]

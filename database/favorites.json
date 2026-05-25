@@ -1,0 +1,36 @@
+[{
+  "_id": {
+    "$oid": "6a01cebbb23bf0b074c1e6e2"
+  },
+  "usuarioId": {
+    "$oid": "6a01cba78cd21897391c3708"
+  },
+  "rutaId": {
+    "$oid": "6a01ce60502021f4df73e4e7"
+  },
+  "createdAt": {
+    "$date": "2026-05-11T12:42:35.214Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-11T12:42:35.214Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a144884c820ad468953f69c"
+  },
+  "usuarioId": {
+    "$oid": "6a13ca9a0bffb41c61c6dc09"
+  },
+  "rutaId": {
+    "$oid": "6a01ce60502021f4df73e4e7"
+  },
+  "createdAt": {
+    "$date": "2026-05-25T13:03:00.024Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-25T13:03:00.024Z"
+  },
+  "__v": 0
+}]

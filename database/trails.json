@@ -1,0 +1,118 @@
+[{
+  "_id": {
+    "$oid": "6a01ce60502021f4df73e4d8"
+  },
+  "nombre": "Sendero Montaña Azul",
+  "descripcion": "Un hermoso sendero que atraviesa bosques de pinos y ofrece vistas panorámicas de las montañas circundantes. Ideal para runners experimentados que buscan un desafío de altura.",
+  "coordenadas": [
+    {
+      "lat": 37.0903,
+      "lng": -3.3936,
+      "_id": {
+        "$oid": "6a01ce60502021f4df73e4d9"
+      }
+    },
+    {
+      "lat": 37.095,
+      "lng": -3.388,
+      "_id": {
+        "$oid": "6a01ce60502021f4df73e4da"
+      }
+    }
+  ],
+  "distancia": 8.5,
+  "dificultad": "moderada",
+  "tipoTerreno": "montaña",
+  "elevacion": 1200,
+  "tiempoEstimado": 120,
+  "imagen": "default-trail.png",
+  "creadoPor": {
+    "$oid": "6a01ce60502021f4df73e4d5"
+  },
+  "createdAt": {
+    "$date": "2026-05-11T12:41:04.373Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-11T12:41:04.373Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a01ce60502021f4df73e4dd"
+  },
+  "nombre": "Ruta del Bosque Verde",
+  "descripcion": "Sendero suave entre robles y encinas con sombra natural durante todo el recorrido. Perfecta para principiantes o días de recuperación activa.",
+  "coordenadas": [
+    {
+      "lat": 40.4168,
+      "lng": -3.7038,
+      "_id": {
+        "$oid": "6a01ce60502021f4df73e4de"
+      }
+    },
+    {
+      "lat": 40.42,
+      "lng": -3.7,
+      "_id": {
+        "$oid": "6a01ce60502021f4df73e4df"
+      }
+    }
+  ],
+  "distancia": 5.2,
+  "dificultad": "facil",
+  "tipoTerreno": "tierra",
+  "elevacion": 320,
+  "tiempoEstimado": 60,
+  "imagen": "default-trail.png",
+  "creadoPor": {
+    "$oid": "6a01ce60502021f4df73e4d5"
+  },
+  "createdAt": {
+    "$date": "2026-05-11T12:41:04.380Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-11T12:41:04.380Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a01ce60502021f4df73e4e7"
+  },
+  "nombre": "Cascada",
+  "descripcion": "Ruta técnica de alta montaña con tramos de escalada moderada. Lleva a una cascada de 40 metros de altura. Solo recomendada para corredores de trail avanzados con experiencia en terreno alpino.",
+  "coordenadas": [
+    {
+      "lat": 42.79,
+      "lng": 0.52,
+      "_id": {
+        "$oid": "6a01ce60502021f4df73e4e8"
+      }
+    },
+    {
+      "lat": 42.795,
+      "lng": 0.526,
+      "_id": {
+        "$oid": "6a01ce60502021f4df73e4e9"
+      }
+    }
+  ],
+  "distancia": 18.7,
+  "dificultad": "moderada",
+  "tipoTerreno": "tierra",
+  "elevacion": 2100,
+  "tiempoEstimado": 240,
+  "imagen": "1779684084189-598622108.png",
+  "creadoPor": {
+    "$oid": "6a01ce60502021f4df73e4d5"
+  },
+  "createdAt": {
+    "$date": "2026-05-11T12:41:04.393Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-25T13:01:45.391Z"
+  },
+  "__v": 0,
+  "imagenRecorrido": "1779684084202-438205339.JPG"
+}]

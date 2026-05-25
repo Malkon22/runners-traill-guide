@@ -1,0 +1,40 @@
+[{
+  "_id": {
+    "$oid": "6a13d324140cc6d3e58c7400"
+  },
+  "rutaId": {
+    "$oid": "6a01ce60502021f4df73e4e7"
+  },
+  "usuarioId": {
+    "$oid": "6a13ca9a0bffb41c61c6dc09"
+  },
+  "texto": "es muy bueno",
+  "foto": "1779684132834-717486783.jpeg",
+  "createdAt": {
+    "$date": "2026-05-25T04:42:12.868Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-25T04:42:12.868Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a1448f0c820ad468953f7ac"
+  },
+  "rutaId": {
+    "$oid": "6a01ce60502021f4df73e4e7"
+  },
+  "usuarioId": {
+    "$oid": "6a13ca9a0bffb41c61c6dc09"
+  },
+  "texto": "mkkñkñk",
+  "foto": "1779714288124-907763512.jpg",
+  "createdAt": {
+    "$date": "2026-05-25T13:04:48.135Z"
+  },
+  "updatedAt": {
+    "$date": "2026-05-25T13:04:48.135Z"
+  },
+  "__v": 0
+}]
